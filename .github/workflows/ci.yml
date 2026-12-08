@@ -11,6 +11,7 @@ permissions:
 
 jobs:
   build-and-test:
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -23,16 +24,47 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Qt 6
+      - name: Set up MSVC (Windows)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install Qt 6.11.3 (Windows)
+        if: runner.os == 'Windows'
         uses: jurplel/install-qt-action@v4
         with:
-          version: '6.8.*'
+          version: '6.11.3'
+          target: 'desktop'
+          arch: 'win64_msvc2022_64'
 
-      - name: Configure CMake
+      - name: Install Qt 6.11.3 (Linux/macOS)
+        if: runner.os != 'Windows'
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.11.3'
+
+      - name: Report toolchain and environment
+        shell: bash
+        run: |
+          uname -a
+          cmake --version
+          ninja --version
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            xcodebuild -version
+            xcrun --show-sdk-version
+          fi
+
+      - name: Configure CMake (Windows)
+        if: runner.os == 'Windows'
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DCMAKE_CXX_COMPILER=cl
+
+      - name: Configure CMake (Linux/macOS)
+        if: runner.os != 'Windows'
         run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
 
       - name: Build
         run: cmake --build build --config ${{ matrix.build_type }}
 
       - name: Test
-        run: ctest --test-dir build --output-on-failure -C ${{ matrix.build_type }}
+        run: ctest --test-dir build --output-on-failure --timeout 30 -C ${{ matrix.build_type }}

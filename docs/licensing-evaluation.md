@@ -7,7 +7,8 @@
 Qt 6 is dual-licensed (Commercial and Open Source). Under the open-source offering, **not all Qt modules have the same license**:
 
 - **LGPLv3 / GPLv2 / GPLv3:** Core modules including `QtCore`, `QtGui`, `QtWidgets`, `QtNetwork`, and `QtWebEngine` (note: Qt WebEngine also bundles Chromium third-party components with their own notices).
-- **GPLv3-only (or Commercial):** Certain add-on modules (e.g., `QtCharts`, `QtDataVisualization`, `QtPDF` depending on module/version—must be verified per module before adoption).
+- **Qt PDF (LGPLv3 / GPLv2 / Commercial):** Per [official Qt 6.8 documentation](https://doc.qt.io/qt-6.8/qtpdf-licensing.html), Qt PDF is available under **LGPLv3**, **GPLv2**, or Commercial licenses—it is **not** GPLv3-only. It bundles **PDFium** (BSD-3-Clause) and other permissive third-party libraries (Abseil Apache-2.0, FreeType FTL, ICU/Little CMS/fast_float MIT, etc.), whose notices must be included in redistributed installers.
+- **GPLv3-only (or Commercial):** Certain add-on modules (e.g., `QtCharts`, `QtDataVisualization`)—must be verified per module before adoption.
 
 ## Dynamic Linking & Redistribution Implications
 
