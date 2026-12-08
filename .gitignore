@@ -1,0 +1,102 @@
+# Out-of-source CMake builds
+/build/
+/out/
+cmake-build-*/
+
+# CMake generated files and caches
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+install_manifest*.txt
+CMakeUserPresets.json
+
+# C++ object files and compiler artifacts
+*.o
+*.obj
+*.lo
+*.slo
+*.d
+*.pch
+*.gch
+*.pdb
+*.ilk
+*.exp
+*.idb
+
+# Generated executables and libraries
+*.exe
+*.dll
+*.so
+*.so.*
+*.dylib
+*.lib
+*.a
+*.app/
+
+# Qt Creator & generated Qt artifacts
+*.pro.user
+*.pro.user.*
+CMakeLists.txt.user
+CMakeLists.txt.user.*
+*_autogen/
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+
+# IDE-specific private settings
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files and crash dumps
+*.tmp
+*.bak
+*.dmp
+*.stackdump
+
+# Coverage and testing output
+Testing/
+coverage/
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+
+# Future Node.js / JS bundle artifacts
+node_modules/
+dist/
+.vite/
+
+# Downloaded compiler runtimes, TeX caches, and installers
+/third_party/downloads/
+/texmf-cache/
+/dist-packages/
+*.msi
+*.dmg
+*.AppImage
+
+# Local application logs and runtime databases
+*.log
+/logs/
+/local-data/*.db
+/local-data/*.sqlite
+
+# Environment secrets and private credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
