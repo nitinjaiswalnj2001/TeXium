@@ -11,10 +11,10 @@ TeXium addresses a practical gap in scientific writing: researchers need an offl
 - **LyX:** Document processor with its own `.lyx` format rather than lossless native `.tex` preservation.
 
 ## JOSS Eligibility Checklist (Current Status)
-- [ ] **Approved OSI-compliant open-source license** (Pending owner approval; see `docs/licensing-evaluation.md`).
-- [ ] **Substantial scholarly software** (Not yet met; currently at `TASK 00A` foundation).
-- [ ] **Genuine public development history** (Initial commit pending).
-- [ ] **Automated tests & reproducible benchmarks** (Smoke test written; not yet executed locally).
+- [ ] **Approved OSI-compliant open-source license** (Pending owner approval; Apache-2.0 recommended in `docs/licensing-evaluation.md`).
+- [ ] **Substantial scholarly software** (Not yet met; currently at `TASK 00B` foundation).
+- [x] **Genuine public development history** (Started with `TASK 00A` baseline commit `9af6dd0`).
+- [ ] **Automated tests & reproducible benchmarks** (Smoke test passes on Linux CI; Windows/macOS CI fixes pending re-run).
 - [ ] **Documentation** (`README.md`, `CONTRIBUTING.md`, `SECURITY.md`, architecture docs started).
 - [ ] **Research adoption / evaluation** (Planned for later milestones).
 

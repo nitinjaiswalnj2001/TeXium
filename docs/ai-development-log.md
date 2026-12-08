@@ -13,3 +13,18 @@
   - CMake configure, build, and `ctest` were **NOT** executed because CMake, Ninja, and Qt 6 are not installed in the local environment.
 - **Human Review Status:**
   - **Pending.** Project owner has not yet reviewed or committed these changes.
+
+## TASK 00B — Toolchain Validation & CI Repair (2026-12-08)
+
+- **AI Agent & Model:** Antigravity (Gemini 4 Hydrogen)
+- **Nature & Scope of Assistance:**
+  - Audited local Windows toolchain (confirmed MSVC Build Tools, CMake, Ninja, and Qt 6 are absent).
+  - Diagnosed Windows CI failure (MinGW/GCC 15.2 vs Qt `win64_msvc2022_64` ABI mismatch) and macOS CI failure (`QTBUG-137687` `AGL` framework removed in newer macOS SDKs).
+  - Updated `.github/workflows/ci.yml` to use `ilammy/msvc-dev-cmd@v1` on Windows and Qt `6.8.4` across all platforms.
+  - Hardened `CMakeLists.txt`, `apps/desktop/CMakeLists.txt`, `apps/desktop/MainWindow.cpp`, `tests/CMakeLists.txt`, `tests/smoke_test.cpp`, and `.gitignore`.
+  - Updated `docs/licensing-evaluation.md` (Qt PDF LGPLv3/GPLv2 + PDFium), `README.md`, and `docs/joss-readiness.md`.
+- **Tests Executed:**
+  - `git check-ignore`, `git status`, `git diff --check`, `git diff --stat`.
+  - Local CMake/CTest **BLOCKED** (missing MSVC Build Tools, CMake, Ninja, Qt 6).
+- **Human Review Status:**
+  - **Pending.** Project owner has not yet reviewed or committed these changes.
