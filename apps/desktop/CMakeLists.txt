@@ -12,8 +12,8 @@ target_compile_features(texium_desktop_ui PUBLIC cxx_std_20)
 
 target_compile_options(texium_desktop_ui
     PRIVATE
-        $<$<CXX_COMPILER_ID:MSVC>:/W4>
-        $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic>
+        "$<$<CXX_COMPILER_ID:MSVC>:/W4>"
+        "$<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall;-Wextra;-Wpedantic>"
 )
 
 target_include_directories(texium_desktop_ui

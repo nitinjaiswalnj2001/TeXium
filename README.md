@@ -21,7 +21,7 @@ SaaS, web applications, cloud hosting, and commercial infrastructure are out of 
   - Minimal native desktop shell (`apps/desktop/`) with `MainWindow`, menu bar, status bar, and clearly labeled Source + PDF / Visual mode placeholders.
   - Headless-compatible smoke test (`tests/smoke_test.cpp`) integrated with CTest (verifying menu actions, checked states, status bar, and clean shutdown).
   - Architecture, roadmap, licensing evaluation, JOSS readiness, and AI development log documentation.
-  - GitHub Actions CI workflow (`.github/workflows/ci.yml`): Linux Debug/Release verified remotely; Windows (MSVC x64 + Qt 6.8.4) and macOS (Qt 6.8.4) fixes prepared and awaiting CI re-run.
+  - GitHub Actions CI workflow (`.github/workflows/ci.yml`): Linux Debug/Release verified remotely on baseline; Windows (MSVC x64 + Qt 6.11.3) and macOS (Qt 6.11.3) fixes prepared and awaiting CI re-run (Qt 6.8.4 was replaced because it is a commercial-only LTS release).
 - **Local Windows status:** Not yet compiled/executed locally because Visual Studio Build Tools (MSVC), CMake, Ninja, and Qt 6 are not currently installed on this machine.
 
 ## Build and Test Instructions

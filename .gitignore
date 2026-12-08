@@ -90,7 +90,7 @@ node_modules/
 # Local application logs and runtime databases
 /logs/*.log
 /logs/
-/local-data//build/**/*.db
+/local-data/*.db
 /local-data/*.sqlite
 
 # Environment secrets and private credentials

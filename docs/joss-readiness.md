@@ -13,7 +13,7 @@ TeXium addresses a practical gap in scientific writing: researchers need an offl
 ## JOSS Eligibility Checklist (Current Status)
 - [ ] **Approved OSI-compliant open-source license** (Pending owner approval; Apache-2.0 recommended in `docs/licensing-evaluation.md`).
 - [ ] **Substantial scholarly software** (Not yet met; currently at `TASK 00B` foundation).
-- [x] **Genuine public development history** (Started with `TASK 00A` baseline commit `9af6dd0`).
+- [ ] **Genuine public development history** (Started with `TASK 00A` baseline commit `9af6dd0`; full JOSS sustained-history requirement not yet met).
 - [ ] **Automated tests & reproducible benchmarks** (Smoke test passes on Linux CI; Windows/macOS CI fixes pending re-run).
 - [ ] **Documentation** (`README.md`, `CONTRIBUTING.md`, `SECURITY.md`, architecture docs started).
 - [ ] **Research adoption / evaluation** (Planned for later milestones).

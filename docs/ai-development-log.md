@@ -28,3 +28,17 @@
   - Local CMake/CTest **BLOCKED** (missing MSVC Build Tools, CMake, Ninja, Qt 6).
 - **Human Review Status:**
   - **Pending.** Project owner has not yet reviewed or committed these changes.
+
+## TASK 00B-FIX — CI Dependency Repair & Foundation Completion (2026-12-08)
+
+- **AI Agent & Model:** Antigravity (Gemini 4 Hydrogen)
+- **Nature & Scope of Assistance:**
+  - Diagnosed Qt 6.8.4 CI failure (commercial-only LTS patch release unavailable in public binary mirrors).
+  - Updated `.github/workflows/ci.yml` to use publicly available Qt `6.11.3` across Windows (`win64_msvc2022_64`), Linux, and macOS, and avoided duplicate branch/PR triggers.
+  - Fixed `.gitignore` regression (`/local-data/*.db`), added `#include <QMenu>` to `tests/smoke_test.cpp`, and quoted list-based warning flags in `apps/desktop/CMakeLists.txt`.
+  - Updated `README.md` and `docs/joss-readiness.md`.
+- **Tests Executed:**
+  - `git check-ignore` on all required ignored/preserved paths, `git status --short`, `git diff --check`, `git diff --stat`.
+  - Local CMake/CTest **BLOCKED** (missing MSVC Build Tools, CMake, Ninja, Qt 6).
+- **Human Review Status:**
+  - **Pending.** Project owner has not yet reviewed or committed these changes.
